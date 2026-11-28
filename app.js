@@ -19,11 +19,18 @@
   let rng = mulberry32(seed);
 
   // State
+  const REWARDS = [
+    "You are doing great. One step at a time.",
+    "Breathe in calm, breathe out stress.",
+    "Small progress is still progress.",
+    "You are stronger than you think.",
+    "You deserve peace and kindness."
+  ];
   const state = {
-    artifacts: 0,
-    totalArtifacts: 3,
-    threat: 'Low',
-    zone: 'Forest Edge',
+    rewards: 0,
+    totalRewards: 5,
+    mood: 'Calm',
+    zone: 'Sunny Garden',
     over: false,
     won: false,
     msg: '',
@@ -32,10 +39,10 @@
 
   // Renderer/scene
   const scene = new THREE_REF.Scene();
-  scene.fog = new THREE_REF.FogExp2(0x0a1018, 0.035);
-  scene.background = new THREE_REF.Color(0x0a1018);
+  scene.fog = new THREE_REF.FogExp2(0xcfe8ff, 0.012);
+  scene.background = new THREE_REF.Color(0xcfe8ff);
 
-  const camera = new THREE_REF.PerspectiveCamera(70, 1, 0.1, 120);
+  const camera = new THREE_REF.PerspectiveCamera(70, 1, 0.1, 140);
   camera.position.set(0, 1.7, 8);
 
   const renderer = new THREE_REF.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -49,27 +56,27 @@
   container.appendChild(renderer.domElement);
 
   // Lights
-  scene.add(new THREE_REF.AmbientLight(0x405060, 0.55));
-  const moon = new THREE_REF.DirectionalLight(0x8fb4ff, 0.8);
-  moon.position.set(-10, 18, 10);
-  moon.castShadow = true;
-  moon.shadow.mapSize.set(1024, 1024);
-  moon.shadow.camera.left = -25; moon.shadow.camera.right = 25;
-  moon.shadow.camera.top = 25; moon.shadow.camera.bottom = -25;
-  scene.add(moon);
-  const playerLight = new THREE_REF.PointLight(0xffd8a0, 1.2, 12, 2);
+  scene.add(new THREE_REF.AmbientLight(0xffffff, 0.75));
+  const sun = new THREE_REF.DirectionalLight(0xfff2cc, 1.1);
+  sun.position.set(12, 20, 10);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -25; sun.shadow.camera.right = 25;
+  sun.shadow.camera.top = 25; sun.shadow.camera.bottom = -25;
+  scene.add(sun);
+  const playerLight = new THREE_REF.PointLight(0xfff0c0, 0.6, 10, 2);
   playerLight.position.set(0, 2, 0);
   scene.add(playerLight);
 
   // Ground
-  const groundMat = new THREE_REF.MeshStandardMaterial({ color: 0x1b241d, roughness: 1, metalness: 0 });
-  const ground = new THREE_REF.Mesh(new THREE_REF.PlaneGeometry(120, 120), groundMat);
+  const groundMat = new THREE_REF.MeshStandardMaterial({ color: 0x8fc46f, roughness: 1, metalness: 0 });
+  const ground = new THREE_REF.Mesh(new THREE_REF.PlaneGeometry(140, 140), groundMat);
   ground.rotation.x = -Math.PI/2;
   ground.receiveShadow = true;
   scene.add(ground);
 
   // Path
-  const path = new THREE_REF.Mesh(new THREE_REF.PlaneGeometry(3, 60), new THREE_REF.MeshStandardMaterial({ color: 0x2a2a28, roughness: 1 }));
+  const path = new THREE_REF.Mesh(new THREE_REF.PlaneGeometry(3.2, 70), new THREE_REF.MeshStandardMaterial({ color: 0xe5d2a8, roughness: 1 }));
   path.rotation.x = -Math.PI/2;
   path.position.y = 0.01;
   scene.add(path);
@@ -82,8 +89,8 @@
   // World objects
   const colliders = [];
   const interactables = [];
-  const artifacts = [];
-  let shadowCreature = null;
+  const rewardItems = [];
+  let butterflies = [];
 
   function addCollider(x,z,r){ colliders.push({x,z,r}); }
 
@@ -126,15 +133,17 @@
     addCollider(x,z,1.8);
   }
 
-  function makeArtifact(x,z,id){
+  function makeReward(x,z,id,msg){
     const g=new THREE_REF.Group();
-    const gem=new THREE_REF.Mesh(new THREE_REF.OctahedronGeometry(0.28,0), new THREE_REF.MeshStandardMaterial({color:0x7ef0ff, emissive:0x44ddee, emissiveIntensity:1.2, roughness:0.2, metalness:0.3}));
-    gem.position.y=1.0; gem.castShadow=true;
-    const light=new THREE_REF.PointLight(0x66e0ff,1.2,6,2);
+    const orb=new THREE_REF.Mesh(new THREE_REF.SphereGeometry(0.32,20,20), new THREE_REF.MeshStandardMaterial({color:0xfff1a8, emissive:0xffd45a, emissiveIntensity:1.4, roughness:0.25, metalness:0.1}));
+    orb.position.y=1.0; orb.castShadow=true;
+    const ring=new THREE_REF.Mesh(new THREE_REF.TorusGeometry(0.48,0.03,12,32), new THREE_REF.MeshStandardMaterial({color:0xffffff, emissive:0xfff2b0, emissiveIntensity:0.8}));
+    ring.position.y=1.0; ring.rotation.x=Math.PI/2;
+    const light=new THREE_REF.PointLight(0xffe08a,1.3,7,2);
     light.position.y=1.0;
-    g.add(gem,light); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
-    artifacts.push({id, g, gem, light, x, z, taken:false});
-    interactables.push({type:'artifact', ref: artifacts[artifacts.length-1], x, z, r:1.5, label:'Collect Artifact'});
+    g.add(orb,ring,light); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
+    rewardItems.push({id, g, orb, ring, light, x, z, taken:false, msg});
+    interactables.push({type:'reward', ref: rewardItems[rewardItems.length-1], x, z, r:1.6, label:'Collect Light'});
   }
 
   function buildWorld(){
@@ -143,41 +152,39 @@
       const o=scene.children[i];
       if (o.userData && o.userData.dynamic) scene.remove(o);
     }
-    colliders.length=0; interactables.length=0; artifacts.length=0;
+    colliders.length=0; interactables.length=0; rewardItems.length=0; butterflies.length=0;
     rng = mulberry32(seed);
-    state.artifacts=0; state.threat='Low'; state.zone='Forest Edge'; state.over=false; state.won=false;
+    state.rewards=0; state.mood='Calm'; state.zone='Sunny Garden'; state.over=false; state.won=false; state.msg=''; state.msgT=0;
     hudSeed.textContent = String(seed);
-    hudActs.textContent = `0/${state.totalArtifacts}`;
-    hudThreat.textContent = state.threat;
+    hudActs.textContent = `0/${state.totalRewards}`;
+    hudThreat.textContent = state.mood;
     hudZone.textContent = state.zone;
 
-    // trees
-    for (let i=0;i<90;i++){
+    // trees & nature
+    for (let i=0;i<70;i++){
       const x=(rng()-0.5)*70, z=(rng()-0.5)*70;
       if (Math.abs(x)<4 && Math.abs(z-8)<4) continue;
       if (Math.abs(x)<5 && z>-15 && z<15) continue;
       makeTree(x,z,0.7+rng()*0.8);
     }
-    for (let i=0;i<20;i++) makeRock((rng()-0.5)*50,(rng()-0.5)*50,0.6+rng()*1.1);
+    for (let i=0;i<18;i++) makeRock((rng()-0.5)*45,(rng()-0.5)*45,0.5+rng()*0.9);
     makeCottage(-8,-10);
-    makeLantern(2,4); makeLantern(-2,4); makeLantern(0,-6);
+    makeLantern(2,4); makeLantern(-2,4); makeLantern(0,-6); makeLantern(6,-2);
 
-    // artifacts
-    const spots=[[10,-12],[-14,8],[16,14]];
-    for (let i=0;i<spots.length;i++) makeArtifact(spots[i][0], spots[i][1], i+1);
+    // rewards
+    const spots=[[10,-12],[-14,8],[16,14],[-6,16],[0,-18]];
+    for (let i=0;i<spots.length;i++) makeReward(spots[i][0], spots[i][1], i+1, REWARDS[i % REWARDS.length]);
 
-    // shadow creature
-    const sg=new THREE_REF.Group();
-    const body=new THREE_REF.Mesh(new THREE_REF.CapsuleGeometry(0.45,1.2,4,8), new THREE_REF.MeshStandardMaterial({color:0x111111, roughness:1, emissive:0x220000, emissiveIntensity:0.3}));
-    body.position.y=1.1;
-    const eyes=new THREE_REF.Mesh(new THREE_REF.SphereGeometry(0.06,8,8), new THREE_REF.MeshStandardMaterial({color:0xff3333, emissive:0xff0000, emissiveIntensity:2}));
-    eyes.position.set(0,1.55,0.35);
-    const eyes2=eyes.clone(); eyes2.position.set(0.18,1.55,0.32); eyes.position.set(-0.18,1.55,0.32);
-    const sl=new THREE_REF.PointLight(0xff2222,0.8,8,2); sl.position.y=1.5;
-    sg.add(body,eyes,eyes2,sl); sg.position.set(12,0,-12); sg.userData.dynamic=true; scene.add(sg);
-    shadowCreature = { g: sg, speed: 1.6, angle: rng()*Math.PI*2 };
+    // butterflies / floating calm particles
+    for (let i=0;i<14;i++){
+      const b=new THREE_REF.Mesh(new THREE_REF.SphereGeometry(0.08,8,8), new THREE_REF.MeshStandardMaterial({color: i%2?0xffc6d9:0xaee8ff, emissive: i%2?0xff9fc0:0x8fd8ff, emissiveIntensity:0.8}));
+      const bx=(rng()-0.5)*30, by=1.2+rng()*2.2, bz=(rng()-0.5)*30;
+      b.position.set(bx,by,bz); b.userData.dynamic=true; scene.add(b);
+      butterflies.push({m:b, baseY:by, phase:rng()*Math.PI*2, r:1+rng()*2, x:bx, z:bz, s:0.4+rng()*0.6});
+    }
 
     player.pos.set(0,1.7,10); player.yaw=Math.PI; player.pitch=0;
+    flashMsg("Welcome to Hush. Explore gently and collect light rewards.");
   }
   // Input
   window.addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code==='KeyE') tryInteract(); });
@@ -194,17 +201,17 @@
   function tryInteract(){
     if (state.over) return;
     for (const it of interactables) {
-      if (it.type==='artifact' && !it.ref.taken) {
+      if (it.type==='reward' && !it.ref.taken) {
         const dx = player.pos.x - it.x, dz = player.pos.z - it.z;
         if (Math.sqrt(dx*dx+dz*dz) < it.r) {
           it.ref.taken = true;
           it.ref.g.visible = false;
-          state.artifacts++;
-          hudActs.textContent = `${state.artifacts}/${state.totalArtifacts}`;
-          flashMsg(`Artifact collected (${state.artifacts}/${state.totalArtifacts})`);
-          if (state.artifacts >= state.totalArtifacts) {
+          state.rewards++;
+          hudActs.textContent = `${state.rewards}/${state.totalRewards}`;
+          flashMsg(it.ref.msg);
+          if (state.rewards >= state.totalRewards) {
             state.won = true; state.over = true;
-            flashMsg('You escaped the Hush. All artifacts recovered.');
+            flashMsg('You collected all the light. Take a deep breath — you did beautifully.');
           }
           return;
         }
@@ -228,8 +235,8 @@
     const strafe = (keys['KeyD']||keys['ArrowRight']?1:0) - (keys['KeyA']||keys['ArrowLeft']?1:0);
     const speed = (keys['ShiftLeft']||keys['ShiftRight']) ? player.sprint : player.speed;
     const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
-    let mx = (strafe*cos - forward*sin) * speed * dt;
-    let mz = (strafe*sin + forward*cos) * speed * dt;
+    let mx = (strafe * cos - forward * sin) * speed * dt;
+    let mz = (strafe * sin - forward * cos) * speed * dt;
     const nx = player.pos.x + mx;
     const nz = player.pos.z + mz;
     if (!collides(nx, player.pos.z)) player.pos.x = nx;
@@ -244,53 +251,41 @@
     camera.lookAt(look);
     playerLight.position.set(player.pos.x, 2.2, player.pos.z);
 
-    // zone/threat
+    // zone/mood
     const dCottage = Math.hypot(player.pos.x - (-8), player.pos.z - (-10));
-    state.zone = dCottage < 8 ? 'Cottage' : (Math.abs(player.pos.z) < 4 ? 'Path' : 'Deep Forest');
+    state.zone = dCottage < 8 ? 'Cozy Cottage' : (Math.abs(player.pos.z) < 4 ? 'Sunny Path' : 'Peaceful Meadow');
     hudZone.textContent = state.zone;
+    state.mood = state.rewards >= 4 ? 'Radiant' : state.rewards >= 2 ? 'Bright' : 'Calm';
+    hudThreat.textContent = state.mood;
 
-    // artifacts bob
+    // rewards bob
     const t = performance.now()*0.001;
-    for (const a of artifacts) {
-      if (a.taken) continue;
-      a.gem.position.y = 1.0 + Math.sin(t*2 + a.id)*0.12;
-      a.gem.rotation.y += dt*1.5;
+    for (const r of rewardItems) {
+      if (r.taken) continue;
+      r.orb.position.y = 1.0 + Math.sin(t*1.8 + r.id)*0.14;
+      r.ring.position.y = r.orb.position.y;
+      r.ring.rotation.z += dt*0.8;
+      r.orb.rotation.y += dt*1.2;
     }
 
-    // shadow creature
-    if (shadowCreature) {
-      const sc = shadowCreature;
-      const toP = new THREE_REF.Vector3().subVectors(player.pos, sc.g.position);
-      toP.y = 0;
-      const dist = toP.length();
-      if (dist < 18) {
-        toP.normalize();
-        sc.g.position.addScaledVector(toP, sc.speed * dt * (dist < 8 ? 1.4 : 1.0));
-        sc.g.lookAt(player.pos.x, 0, player.pos.z);
-        state.threat = dist < 6 ? 'High' : 'Medium';
-      } else {
-        sc.angle += dt*0.3;
-        sc.g.position.x += Math.cos(sc.angle)*dt*0.8;
-        sc.g.position.z += Math.sin(sc.angle)*dt*0.8;
-        state.threat = 'Low';
-      }
-      hudThreat.textContent = state.threat;
-      if (dist < 1.6) {
-        state.over = true; state.won = false;
-        flashMsg('The shadow found you. Press New Seed to try again.');
-      }
+    // butterflies
+    for (const b of butterflies) {
+      b.phase += dt*b.s;
+      b.m.position.x = b.x + Math.cos(b.phase)*b.r;
+      b.m.position.z = b.z + Math.sin(b.phase)*b.r;
+      b.m.position.y = b.baseY + Math.sin(b.phase*1.7)*0.25;
     }
 
-    // prompt for nearby artifact
+    // prompt for nearby reward
     let near = null;
     for (const it of interactables) {
-      if (it.type==='artifact' && !it.ref.taken) {
+      if (it.type==='reward' && !it.ref.taken) {
         const d = Math.hypot(player.pos.x-it.x, player.pos.z-it.z);
         if (d < it.r) near = it;
       }
     }
     if (!state.over) {
-      if (near) { promptEl.textContent = '[E] Collect Artifact'; promptEl.classList.remove('hidden'); }
+      if (near) { promptEl.textContent = '[E] Collect Light Reward'; promptEl.classList.remove('hidden'); }
       else if (state.msgT <= 0) promptEl.classList.add('hidden');
     }
 

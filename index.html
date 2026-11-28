@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hush — a 3D thriller adventure demo by Hazem Soussi. Atmospheric, immersive, interactive.">
-  <meta name="theme-color" content="#0a0d12">
+  <meta name="description" content="Hush — a calm 3D wellness adventure by Hazem Soussi. Light, relaxing, motivational, and interactive.">
+  <meta name="theme-color" content="#dcefd8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="canonical" href="https://hazem-soussi-ha.github.io/hush-demo/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hush — 3D Thriller Demo">
-  <meta property="og:description" content="A 3D thriller adventure demo by Hazem Soussi. Atmospheric, immersive, interactive.">
+  <meta property="og:title" content="Hush — Calm 3D Wellness Adventure">
+  <meta property="og:description" content="A calm 3D wellness adventure by Hazem Soussi. Light, relaxing, motivational, and interactive.">
   <meta property="og:url" content="https://hazem-soussi-ha.github.io/hush-demo/">
   <meta property="og:image" content="https://hazem-soussi-ha.github.io/hush-demo/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Hush — 3D Thriller Demo</title>
+  <title>Hush — Calm 3D Wellness Adventure</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261128-1">
+  <link rel="stylesheet" href="styles.css?v=20261128-3">
 </head>
 <body>
   <div class="app">
     <header class="hud">
       <div class="brand">
         <span class="brand-mark">HUSH</span>
-        <span class="brand-sub">3D thriller adventure</span>
+        <span class="brand-sub">calm 3D wellness adventure</span>
       </div>
       <div class="hud-stats">
         <div class="hud-item"><span class="k">Seed</span><span class="v" id="hud-seed">1</span></div>
-        <div class="hud-item"><span class="k">Zone</span><span class="v" id="hud-time">Forest Edge</span></div>
-        <div class="hud-item"><span class="k">Threat</span><span class="v" id="hud-weather">Low</span></div>
-        <div class="hud-item"><span class="k">Artifacts</span><span class="v" id="hud-acts">0/3</span></div>
+        <div class="hud-item"><span class="k">Place</span><span class="v" id="hud-time">Sunny Garden</span></div>
+        <div class="hud-item"><span class="k">Mood</span><span class="v" id="hud-weather">Calm</span></div>
+        <div class="hud-item"><span class="k">Rewards</span><span class="v" id="hud-acts">0/5</span></div>
       </div>
       <div class="hud-actions">
         <button class="btn" id="new-seed-btn" type="button">New Seed</button>
@@ -58,7 +58,7 @@
     </footer>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="app.js?v=20261128-2"></script>
+  <script src="app.js?v=20261128-3"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

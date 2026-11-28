@@ -1,14 +1,21 @@
-# Hush — 3D Thriller Demo
+# Hush — Calm 3D Wellness Adventure
 
-A web-based 3D thriller adventure demo inspired by **Hush**, by Hazem Soussi.
+A web-based calm 3D wellness adventure demo by Hazem Soussi.
 
 ## Features
 
 - Seeded deterministic 3D world
-- Three.js atmospheric rendering (fog, shadows, lighting)
-- Third-person/first-person style exploration with mouse look
-- Collect artifacts while avoiding the shadow creature
-- Encapsulated client-side code structure
+- Light, relaxing Three.js environment
+- Gentle exploration with motivational reward messages
+- Collect light rewards to build a positive, calming experience
+- Designed to be soothing and encouraging
+
+## Controls
+
+- `WASD` / `Arrows`: move
+- `Mouse`: look
+- `E`: interact
+- `Shift`: sprint
 
 ## Live
 

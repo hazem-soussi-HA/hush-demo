@@ -1,29 +1,30 @@
 :root {
-  --bg: #1a1f1a;
-  --panel: rgba(20, 28, 22, 0.78);
-  --border: rgba(255,255,255,0.08);
-  --text: #eef5ea;
-  --muted: #a8b8a0;
-  --accent: #c4dca8;
-  --warm: #f0d89a;
+  --bg: #eef7f0;
+  --panel: rgba(255, 252, 245, 0.82);
+  --border: rgba(90, 140, 90, 0.14);
+  --text: #2d3a2d;
+  --muted: #6b8068;
+  --accent: #5a9a6a;
+  --warm: #d4a84b;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background: radial-gradient(ellipse at top, #2a3328 0%, #141a14 60%, #0f130f 100%);
+  background: linear-gradient(180deg, #dcefd8 0%, #f4f9f0 45%, #fffaf0 100%);
   color: var(--text);
   min-height: 100vh;
 }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 kbd {
   font-family: 'JetBrains Mono', monospace; font-size: .75rem;
-  padding: .15rem .4rem; border-radius: 4px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+  padding: .15rem .4rem; border-radius: 4px; background: rgba(90,154,106,0.1); border: 1px solid rgba(90,154,106,0.18);
 }
 .app { width: min(100%, 1120px); margin: 0 auto; padding: 1rem; }
 .hud {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .9rem 1rem; background: var(--panel); border: 1px solid var(--border);
   border-radius: 16px; backdrop-filter: blur(10px); margin-bottom: 1rem; flex-wrap: wrap;
+  box-shadow: 0 8px 30px rgba(90,140,90,0.08);
 }
 .brand-mark { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.2rem; letter-spacing: .15em; color: var(--accent); }
 .brand-sub { display: block; font-size: .72rem; color: var(--muted); margin-top: .1rem; }
@@ -34,30 +35,31 @@ kbd {
 .hud-actions { display: flex; gap: .5rem; }
 .btn {
   padding: .55rem .9rem; border-radius: 10px; font-size: .82rem; font-weight: 600;
-  background: rgba(196,220,168,0.12); color: var(--accent); border: 1px solid rgba(196,220,168,0.2);
+  background: rgba(90,154,106,0.12); color: var(--accent); border: 1px solid rgba(90,154,106,0.2);
   transition: .2s; text-decoration: none; display: inline-flex; align-items: center;
 }
-.btn:hover { background: rgba(196,220,168,0.18); }
+.btn:hover { background: rgba(90,154,106,0.2); }
 .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
-.btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.btn-ghost:hover { color: var(--text); background: rgba(90,154,106,0.06); }
 .game-wrap {
   position: relative; border-radius: 20px; overflow: hidden;
-  border: 1px solid var(--border); background: #0d120d; box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+  border: 1px solid var(--border); background: #cfe8ff; box-shadow: 0 24px 80px rgba(90,140,90,0.12);
 }
-.game-canvas, #game { display: block; width: 100%; height: min(62vw, 640px); min-height: 420px; background: #05080d; }
+.game-canvas, #game { display: block; width: 100%; height: min(62vw, 640px); min-height: 420px; background: #cfe8ff; }
 .prompt {
   position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%);
-  padding: .55rem 1rem; background: rgba(20,28,22,0.88); border: 1px solid rgba(196,220,168,0.25);
-  border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--warm);
-  backdrop-filter: blur(6px); white-space: nowrap;
+  padding: .65rem 1.2rem; background: rgba(255,252,245,0.92); border: 1px solid rgba(90,154,106,0.25);
+  border-radius: 12px; font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 500; color: #3a5a3a;
+  backdrop-filter: blur(6px); white-space: nowrap; box-shadow: 0 8px 24px rgba(90,140,90,0.12);
+  max-width: min(90vw, 700px); text-align: center; white-space: normal;
 }
 .prompt.hidden { display: none; }
-.vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px rgba(0,0,0,0.35); }
+.vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 80px rgba(255,250,240,0.15); }
 .help {
   display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; align-items: center;
   padding: .9rem 1rem; font-size: .8rem; color: var(--muted);
 }
-.credit { margin-left: auto; font-size: .75rem; color: rgba(168,184,160,0.6); }
+.credit { margin-left: auto; font-size: .75rem; color: rgba(107,128,104,0.7); }
 @media (max-width: 700px) {
   .hud { justify-content: center; }
   .hud-actions { width: 100%; justify-content: center; }
