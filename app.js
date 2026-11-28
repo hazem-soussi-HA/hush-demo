@@ -42,6 +42,9 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE_REF.PCFSoftShadowMap;
+  renderer.domElement.style.display = 'block';
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
 
@@ -90,13 +93,13 @@
     trunk.position.y = 1.1*s; trunk.castShadow = true; trunk.receiveShadow = true;
     const leaves = new THREE_REF.Mesh(new THREE_REF.ConeGeometry(1.1*s,3.2*s,8), new THREE_REF.MeshStandardMaterial({color:0x1f3a28, roughness:1}));
     leaves.position.y = 3.0*s; leaves.castShadow = true;
-    g.add(trunk, leaves); g.position.set(x,0,z); scene.add(g);
+    g.add(trunk, leaves); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
     addCollider(x,z,0.45*s);
   }
 
   function makeRock(x,z,s=1){
     const m = new THREE_REF.Mesh(new THREE_REF.DodecahedronGeometry(0.5*s,0), new THREE_REF.MeshStandardMaterial({color:0x5a6068, roughness:0.95}));
-    m.position.set(x,0.35*s,z); m.scale.y=0.7; m.castShadow=true; m.receiveShadow=true; scene.add(m); addCollider(x,z,0.45*s);
+    m.position.set(x,0.35*s,z); m.scale.y=0.7; m.castShadow=true; m.receiveShadow=true; m.userData.dynamic=true; scene.add(m); addCollider(x,z,0.45*s);
   }
 
   function makeLantern(x,z){
@@ -107,7 +110,7 @@
     bulb.position.y=2.2;
     const light=new THREE_REF.PointLight(0xffcc77,1.4,10,2);
     light.position.y=2.2; light.castShadow=false;
-    g.add(pole,bulb,light); g.position.set(x,0,z); scene.add(g);
+    g.add(pole,bulb,light); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
     addCollider(x,z,0.2);
   }
 
@@ -119,7 +122,7 @@
     roof.position.y=3.1; roof.rotation.y=Math.PI/4; roof.castShadow=true;
     const win=new THREE_REF.Mesh(new THREE_REF.PlaneGeometry(0.7,0.7), new THREE_REF.MeshStandardMaterial({color:0xffdd99, emissive:0xffcc66, emissiveIntensity:0.8}));
     win.position.set(0.8,1.3,1.61);
-    g.add(base,roof,win); g.position.set(x,0,z); scene.add(g);
+    g.add(base,roof,win); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
     addCollider(x,z,1.8);
   }
 
@@ -129,7 +132,7 @@
     gem.position.y=1.0; gem.castShadow=true;
     const light=new THREE_REF.PointLight(0x66e0ff,1.2,6,2);
     light.position.y=1.0;
-    g.add(gem,light); g.position.set(x,0,z); scene.add(g);
+    g.add(gem,light); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
     artifacts.push({id, g, gem, light, x, z, taken:false});
     interactables.push({type:'artifact', ref: artifacts[artifacts.length-1], x, z, r:1.5, label:'Collect Artifact'});
   }
@@ -297,8 +300,8 @@
   function resize(){
     const w = container.clientWidth || 960;
     const h = container.clientHeight || 560;
-    renderer.setSize(w,h,false);
-    camera.aspect = w/h;
+    renderer.setSize(w, h, true);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);
@@ -317,5 +320,7 @@
 
   buildWorld();
   resize();
+  setTimeout(resize, 100);
+  setTimeout(resize, 500);
   requestAnimationFrame(loop);
 })();
