@@ -1,14 +1,14 @@
-# Hush — Cozy Isometric Demo
+# Hush — 3D Thriller Demo
 
-A web-based interactive demo inspired by **Hush**, a cozy isometric vignette concept by Hazem Soussi.
+A web-based 3D thriller adventure demo inspired by **Hush**, by Hazem Soussi.
 
 ## Features
 
-- Seeded deterministic world generation
-- Isometric tile rendering in Canvas
-- Day/night cycle and weather drift
-- Quiet interactions (tend, pick, clear, listen, light)
-- No enemies, no fail state, no timer
+- Seeded deterministic 3D world
+- Three.js atmospheric rendering (fog, shadows, lighting)
+- Third-person/first-person style exploration with mouse look
+- Collect artifacts while avoiding the shadow creature
+- Encapsulated client-side code structure
 
 ## Live
 

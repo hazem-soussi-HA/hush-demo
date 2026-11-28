@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hush — a cozy isometric vignette demo by Hazem Soussi. Deterministic, calm, interactive.">
-  <meta name="theme-color" content="#141a14">
+  <meta name="description" content="Hush — a 3D thriller adventure demo by Hazem Soussi. Atmospheric, immersive, interactive.">
+  <meta name="theme-color" content="#0a0d12">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="canonical" href="https://hazem-soussi-ha.github.io/hush-demo/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hush — Cozy Isometric Demo">
-  <meta property="og:description" content="A cozy isometric vignette demo by Hazem Soussi. Seeded world, day/night, weather, quiet interactions.">
+  <meta property="og:title" content="Hush — 3D Thriller Demo">
+  <meta property="og:description" content="A 3D thriller adventure demo by Hazem Soussi. Atmospheric, immersive, interactive.">
   <meta property="og:url" content="https://hazem-soussi-ha.github.io/hush-demo/">
   <meta property="og:image" content="https://hazem-soussi-ha.github.io/hush-demo/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Hush — Cozy Isometric Demo</title>
+  <title>Hush — 3D Thriller Demo</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -29,13 +29,13 @@
     <header class="hud">
       <div class="brand">
         <span class="brand-mark">HUSH</span>
-        <span class="brand-sub">cozy isometric vignette</span>
+        <span class="brand-sub">3D thriller adventure</span>
       </div>
       <div class="hud-stats">
         <div class="hud-item"><span class="k">Seed</span><span class="v" id="hud-seed">1</span></div>
-        <div class="hud-item"><span class="k">Time</span><span class="v" id="hud-time">Dawn</span></div>
-        <div class="hud-item"><span class="k">Weather</span><span class="v" id="hud-weather">Clear</span></div>
-        <div class="hud-item"><span class="k">Quiet Acts</span><span class="v" id="hud-acts">0</span></div>
+        <div class="hud-item"><span class="k">Zone</span><span class="v" id="hud-time">Forest Edge</span></div>
+        <div class="hud-item"><span class="k">Threat</span><span class="v" id="hud-weather">Low</span></div>
+        <div class="hud-item"><span class="k">Artifacts</span><span class="v" id="hud-acts">0/3</span></div>
       </div>
       <div class="hud-actions">
         <button class="btn" id="new-seed-btn" type="button">New Seed</button>
@@ -44,19 +44,21 @@
     </header>
 
     <main class="game-wrap">
-      <canvas id="game" width="960" height="640" aria-label="Hush isometric world"></canvas>
+      <div id="game" class="game-canvas" aria-label="Hush 3D thriller world"></div>
       <div class="prompt hidden" id="prompt"></div>
       <div class="vignette"></div>
     </main>
 
     <footer class="help">
       <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> move</span>
-      <span><kbd>E</kbd> / <kbd>Space</kbd> interact</span>
-      <span><kbd>Shift</kbd> lean in</span>
-      <span class="credit">© Hazem Soussi — Hush web demo</span>
+      <span><kbd>Mouse</kbd> look</span>
+      <span><kbd>E</kbd> interact</span>
+      <span><kbd>Shift</kbd> sprint</span>
+      <span class="credit">© Hazem Soussi — Hush 3D demo</span>
     </footer>
   </div>
-  <script src="app.js?v=20261128-1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js?v=20261128-2"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -1,12 +1,12 @@
 {
-  "name": "Hush — Cozy Isometric Demo",
-  "short_name": "Hush",
-  "description": "A cozy isometric vignette demo by Hazem Soussi. Deterministic, calm, interactive.",
+  "name": "Hush — 3D Thriller Demo",
+  "short_name": "Hush 3D",
+  "description": "A 3D thriller adventure demo by Hazem Soussi. Atmospheric, immersive, interactive.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#141a14",
-  "theme_color": "#141a14",
+  "background_color": "#0a0d12",
+  "theme_color": "#0a0d12",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
