@@ -12,6 +12,9 @@
   const hudThreat = $('hud-weather');
   const hudActs = $('hud-acts');
   const newSeedBtn = $('new-seed-btn');
+  const overlay = $('overlay');
+  const playBtn = $('play-btn');
+  const crosshair = $('crosshair');
 
   // Seeded RNG
   function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
@@ -46,7 +49,7 @@
   camera.position.set(0, 1.7, 8);
 
   const renderer = new THREE_REF.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE_REF.PCFSoftShadowMap;
   renderer.domElement.style.display = 'block';
@@ -56,15 +59,16 @@
   container.appendChild(renderer.domElement);
 
   // Lights
-  scene.add(new THREE_REF.AmbientLight(0xffffff, 0.75));
-  const sun = new THREE_REF.DirectionalLight(0xfff2cc, 1.1);
+  scene.add(new THREE_REF.HemisphereLight(0xdff3ff, 0x8fc46f, 0.65));
+  scene.add(new THREE_REF.AmbientLight(0xffffff, 0.35));
+  const sun = new THREE_REF.DirectionalLight(0xfff2cc, 1.05);
   sun.position.set(12, 20, 10);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(512, 512);
   sun.shadow.camera.left = -25; sun.shadow.camera.right = 25;
   sun.shadow.camera.top = 25; sun.shadow.camera.bottom = -25;
   scene.add(sun);
-  const playerLight = new THREE_REF.PointLight(0xfff0c0, 0.6, 10, 2);
+  const playerLight = new THREE_REF.PointLight(0xfff0c0, 0.45, 9, 2);
   playerLight.position.set(0, 2, 0);
   scene.add(playerLight);
 
@@ -105,8 +109,17 @@
   }
 
   function makeRock(x,z,s=1){
-    const m = new THREE_REF.Mesh(new THREE_REF.DodecahedronGeometry(0.5*s,0), new THREE_REF.MeshStandardMaterial({color:0x5a6068, roughness:0.95}));
+    const m = new THREE_REF.Mesh(new THREE_REF.DodecahedronGeometry(0.5*s,0), new THREE_REF.MeshStandardMaterial({color:0x7a8088, roughness:0.95}));
     m.position.set(x,0.35*s,z); m.scale.y=0.7; m.castShadow=true; m.receiveShadow=true; m.userData.dynamic=true; scene.add(m); addCollider(x,z,0.45*s);
+  }
+
+  function makeFlower(x,z){
+    const g = new THREE_REF.Group();
+    const stem = new THREE_REF.Mesh(new THREE_REF.CylinderGeometry(0.03,0.03,0.45,6), new THREE_REF.MeshStandardMaterial({color:0x5a9a52, roughness:1}));
+    stem.position.y = 0.22;
+    const petal = new THREE_REF.Mesh(new THREE_REF.SphereGeometry(0.1,8,8), new THREE_REF.MeshStandardMaterial({color: rng()>0.5?0xffc0cb:0xfff3a0, roughness:0.8}));
+    petal.position.y = 0.48;
+    g.add(stem, petal); g.position.set(x,0,z); g.userData.dynamic=true; scene.add(g);
   }
 
   function makeLantern(x,z){
@@ -168,6 +181,7 @@
       makeTree(x,z,0.7+rng()*0.8);
     }
     for (let i=0;i<18;i++) makeRock((rng()-0.5)*45,(rng()-0.5)*45,0.5+rng()*0.9);
+    for (let i=0;i<28;i++) { const fx=(rng()-0.5)*50, fz=(rng()-0.5)*50; if (Math.abs(fx)<3 && Math.abs(fz-8)<3) continue; makeFlower(fx,fz); }
     makeCottage(-8,-10);
     makeLantern(2,4); makeLantern(-2,4); makeLantern(0,-6); makeLantern(6,-2);
 
@@ -189,8 +203,14 @@
   // Input
   window.addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code==='KeyE') tryInteract(); });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-  container.addEventListener('click', () => { if (!pointerLocked) container.requestPointerLock?.(); });
-  document.addEventListener('pointerlockchange', () => { pointerLocked = document.pointerLockElement === container; });
+  function enterPlay() { container.requestPointerLock?.(); }
+  playBtn?.addEventListener('click', enterPlay);
+  container.addEventListener('click', () => { if (!pointerLocked) enterPlay(); });
+  document.addEventListener('pointerlockchange', () => {
+    pointerLocked = document.pointerLockElement === container;
+    overlay?.classList.toggle('hidden', pointerLocked);
+    crosshair?.classList.toggle('hidden', !pointerLocked);
+  });
   document.addEventListener('mousemove', (e) => {
     if (!pointerLocked) return;
     player.yaw -= e.movementX * 0.0022;

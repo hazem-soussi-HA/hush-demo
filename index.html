@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261128-3">
+  <link rel="stylesheet" href="styles.css?v=20261128-4">
 </head>
 <body>
   <div class="app">
@@ -44,7 +44,21 @@
     </header>
 
     <main class="game-wrap">
-      <div id="game" class="game-canvas" aria-label="Hush 3D thriller world"></div>
+      <div id="game" class="game-canvas" aria-label="Hush 3D wellness world"></div>
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <div class="overlay-title">Welcome to Hush</div>
+          <p class="overlay-sub">A calm 3D wellness adventure. Take your time, breathe, and collect light rewards.</p>
+          <div class="overlay-steps">
+            <div class="step"><span class="step-n">1</span><span><strong>Click "Play"</strong> to capture your mouse and look around.</span></div>
+            <div class="step"><span class="step-n">2</span><span><strong>Move</strong> with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys.</span></div>
+            <div class="step"><span class="step-n">3</span><span><strong>Look</strong> with your mouse. Press <kbd>E</kbd> near a glowing orb to collect it.</span></div>
+            <div class="step"><span class="step-n">4</span><span>Press <kbd>Esc</kbd> anytime to release your cursor.</span></div>
+          </div>
+          <button class="btn btn-play" id="play-btn" type="button">Play</button>
+        </div>
+      </div>
+      <div class="crosshair hidden" id="crosshair">+</div>
       <div class="prompt hidden" id="prompt"></div>
       <div class="vignette"></div>
     </main>
@@ -54,11 +68,12 @@
       <span><kbd>Mouse</kbd> look</span>
       <span><kbd>E</kbd> interact</span>
       <span><kbd>Shift</kbd> sprint</span>
+      <span><kbd>Esc</kbd> release cursor</span>
       <span class="credit">© Hazem Soussi — Hush 3D demo</span>
     </footer>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="app.js?v=20261128-3"></script>
+  <script src="app.js?v=20261128-4"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
